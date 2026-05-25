@@ -1,0 +1,29 @@
+console.log("JavaScript Connected");
+
+async function loadUsers() {
+
+    console.log("Loading API Data...");
+
+    const response = await fetch('/api/users');
+
+    const data = await response.json();
+
+    console.log(data);
+
+    let output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    data.forEach(user => {
+
+        output.innerHTML += `
+        
+        <div class="card">
+            <h2>${user.name}</h2>
+            <p>ID : ${user.id}</p>
+            <p>Course : ${user.course}</p>
+        </div>
+
+        `;
+    });
+}
